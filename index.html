@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sakchhi Maskey Portfolio</title>
+<meta name="claude:search" content="Portfolio website for Sakchhi Maskey, a beauty, skincare and lifestyle UGC and content creator. Cream pages with serif lowercase headings, a chrome script name, a red star sticker, pink and powder blue bands. Shows six playable brand videos, a short bio, audience numbers, a contact section and an optional reviews section. Similar to a creator media kit or editorial portfolio.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Bowlby+One&family=Instrument+Sans:ital,wght@1,400;1,500;1,600&family=Anton&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#ffffff; --ink:#441910; --red:#68002C; --pink:#E098AC; --blue:#A6C9DD; --grey:#68002C;
+  --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --script:"Pinyon Script", "Snell Roundhand", cursive;
+  --chunk:"Bowlby One", "Arial Black", sans-serif;
+  --sans:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cond:"Anton", "Arial Narrow", Impact, sans-serif;
+  --hand:"Caveat", "Segoe Print", "Bradley Hand", cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden;background:var(--cream);color:var(--ink);font-family:var(--sans);font-style:italic;font-size:16px;line-height:1.55}
+h1,h2,h3,p,figure{margin:0}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.frame{max-width:1360px;margin:0 auto;border-left:1px solid var(--ink);border-right:1px solid var(--ink);background:var(--cream)}
+@media(max-width:1362px){.frame{border-left:0;border-right:0}}
+.btn{display:inline-block;font:italic 500 12px/1 var(--sans);letter-spacing:.02em;text-decoration:none;color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:4px;padding:10px 16px;cursor:pointer;min-height:36px}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--cream)}
+.btn.pink{background:var(--pink)}
+.btn.pink:hover,.btn.pink:focus-visible{background:var(--ink);color:var(--pink)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<style>
+/* top strip and nav */
+.strip{background:var(--pink);text-align:center;font-size:11px;letter-spacing:.04em;padding:5px 12px;border-bottom:1px solid var(--ink)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:10px 28px 6px}
+.nav ul{display:flex;gap:34px;list-style:none;margin:0;padding:0}
+.nav ul a{font:400 clamp(13px,1.15vw,17px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em;text-decoration:none}
+.nav ul a:hover{text-decoration:underline}
+.nav h1{font-weight:400;text-align:center}
+.mark{display:inline-block;font-family:var(--script);font-size:clamp(46px,6.4vw,96px);line-height:1.25;text-decoration:none;color:var(--ink);padding:0 .08em}
+.mark span{display:inline-block;animation:write 1.9s .1s cubic-bezier(.5,0,.2,1) backwards}
+.rr{display:flex;justify-content:flex-end;align-items:center;gap:30px}
+@media(max-width:900px){.nav{grid-template-columns:1fr;justify-items:center;gap:6px;padding:8px 18px 10px}.nav ul{display:none}.rr{justify-content:center}}
+</style>
+
+<style>
+/* scrapbook stage */
+.stage{position:relative;container-type:inline-size;aspect-ratio:1360/790;max-width:1360px;margin:0 auto;border-bottom:1px solid var(--ink);overflow:hidden;
+  --fs-kick:max(20px,2.5cqw);--fs-lab:max(9px,.88cqw);--fs-val:max(15px,1.95cqw)}
+.stage .panel{position:absolute;left:11.5%;width:77%;top:0;bottom:0;z-index:1;
+  background:radial-gradient(120% 90% at 30% 20%,#e9aabb 0%,#E098AC 60%,#d4809a 100%);
+  clip-path:polygon(0 0,100% 0,100% 40%,98.6% 42%,98.6% 56%,100% 58%,100% 100%,0 100%,0 58%,1.4% 56%,1.4% 42%,0 40%);
+  animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards}
+.item{position:absolute;left:var(--l);top:var(--t);width:var(--w);rotate:var(--r,0deg);translate:var(--tx,0px) var(--ty,0px);margin:0}
+.deco{position:absolute;left:var(--l);top:var(--t);width:var(--w);rotate:var(--r,0deg);translate:var(--tx,0px) var(--ty,0px);z-index:8;pointer-events:none;height:auto;overflow:visible}
+.ph,.pol,.clip,.tag,.card{transition:scale .35s ease,rotate .35s ease}
+.ph:hover,.pol:hover,.clip:hover,.tag:hover{scale:1.035;rotate:calc(var(--r) * .35)}
+
+.blue{--l:17%;--t:30%;--w:12%;--r:4deg;z-index:2;height:58%;background:var(--blue);box-shadow:0 6px 14px rgba(68,25,16,.14);padding:1.4cqw 1cqw 1.4cqw 3.4cqw;font:italic 400 max(9px,.95cqw)/1.35 var(--sans);animation:rise 1s .4s backwards}
+.blue p{margin-top:auto}
+.ph{--l:14%;--t:8%;--w:23%;--r:-5deg;z-index:3;background:#fff;padding:.9cqw .9cqw 2.6cqw;box-shadow:0 10px 24px rgba(68,25,16,.22);animation:drop .9s .5s cubic-bezier(.2,.9,.3,1.15) backwards}
+.ph img,.pol img,.clip img{display:block;width:100%;height:auto;object-fit:cover}
+.ph img{aspect-ratio:3/4}
+.tape{position:absolute;width:30%;height:2.2cqw;background:rgba(224,152,172,.78);top:-1.1cqw;left:35%;rotate:-3deg;box-shadow:0 1px 3px rgba(68,25,16,.18)}
+
+.card{--l:38.5%;--t:0%;--w:30%;--r:0deg;z-index:4;height:91%;background:linear-gradient(180deg,#f0e8db,#e9e0d1);box-shadow:0 12px 30px rgba(68,25,16,.24);padding:4.4cqw 2.2cqw 2cqw 3.4cqw;display:flex;flex-direction:column;animation:rise 1s .7s cubic-bezier(.2,.8,.2,1) backwards}
+.card .tape{left:12%;width:20%;background:rgba(190,190,190,.7);top:-.9cqw}
+.hole{position:absolute;left:1.3cqw;width:1.3cqw;height:1.3cqw;border-radius:50%;background:#E098AC;box-shadow:inset 0 1px 3px rgba(68,25,16,.45)}
+.kick{font:400 var(--fs-kick)/.95 var(--cond);text-transform:uppercase;letter-spacing:-.005em;animation:fadein .6s 1.1s backwards}
+.fields{margin:auto 0 0;display:grid;grid-template-columns:1fr 1fr}
+.f{position:relative;border:1.5px dotted var(--ink);padding:.45cqw .7cqw .55cqw;margin:0 -1.5px -1.5px 0;animation:fadein .5s var(--d,1.4s) backwards}
+.f.wide{grid-column:1/-1}
+.f dt{font:400 var(--fs-lab)/1.1 var(--cond);text-transform:uppercase;letter-spacing:.01em}
+.f dd{margin:0;font:500 var(--fs-val)/1.05 var(--hand)}
+.val{display:inline-block;animation:write 1s var(--d,1.4s) steps(28,end) backwards}
+.f.med dd{padding-right:35%}
+.stamp{position:absolute;right:2.4cqw;bottom:1.3cqw;width:9.2cqw;rotate:-12deg;mix-blend-mode:multiply;animation:slam .7s 3.1s cubic-bezier(.3,1.4,.5,1) backwards}
+
+.pol{--l:62%;--t:1%;--w:24.5%;--r:5deg;z-index:5;background:#fff;padding:.9cqw .9cqw 4.2cqw;box-shadow:0 12px 28px rgba(68,25,16,.26);border:1px solid #d6d1c8;animation:drop .9s 1.1s cubic-bezier(.2,.9,.3,1.15) backwards}
+.pol img{aspect-ratio:1/1;object-position:50% 35%;animation:develop 3s 1.7s ease-out backwards}
+.pol figcaption{position:absolute;left:0;right:0;bottom:.8cqw;text-align:center;font:500 max(14px,1.7cqw)/1 var(--hand)}
+.clipper{position:absolute;right:9%;top:-5.5cqw;width:3.2cqw;z-index:3;pointer-events:none}
+.clip{--l:70%;--t:53%;--w:14%;--r:-4deg;z-index:3;background:#fff;padding:.6cqw .6cqw 1.5cqw;box-shadow:0 6px 14px rgba(68,25,16,.2);animation:drop .8s 1.4s cubic-bezier(.2,.9,.3,1.15) backwards}
+.clip img{aspect-ratio:3/4}
+.clip figcaption{position:absolute;left:.6cqw;bottom:.3cqw;font:italic 500 max(8px,.75cqw)/1 var(--sans);text-decoration:underline}
+.tag{--l:72%;--t:76%;--w:14%;--r:5deg;z-index:3;aspect-ratio:1.55;background:#6b7340;border-radius:.5cqw;box-shadow:0 8px 16px rgba(68,25,16,.3);display:flex;align-items:center;justify-content:center;text-decoration:none;color:#ffffff;font:italic 400 max(15px,1.9cqw)/1 var(--serif);text-shadow:0 1px 0 rgba(255,255,255,.28),0 -1px 0 rgba(0,0,0,.4);animation:drop .8s 1.6s cubic-bezier(.2,.9,.3,1.15) backwards}
+.tag::before,.tag::after{content:"";position:absolute;width:.5cqw;height:.5cqw;border-radius:50%;background:#d9dcc0;box-shadow:inset 0 0 0 .1cqw rgba(0,0,0,.35);top:.7cqw;left:.7cqw}
+.tag::after{left:auto;right:.7cqw}
+.spin{--l:29.5%;--t:80%;--w:8.5%;--r:0deg;z-index:6;display:block;border-radius:50%;background:var(--cream);box-shadow:0 5px 12px rgba(68,25,16,.22);animation:pop .7s 2s cubic-bezier(.2,1.3,.4,1) backwards}
+.spin svg{display:block;width:100%;height:auto;animation:spin 18s linear infinite}
+.spin b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:italic 400 2.4cqw/1 var(--sans)}
+.flower{--l:8%;--t:70%;--w:10%;z-index:6;animation:pop .8s 1.8s cubic-bezier(.2,1.3,.4,1) backwards,sway 6s 2.6s ease-in-out infinite;filter:drop-shadow(0 4px 4px rgba(68,25,16,.3))}
+.st{animation:pop .8s var(--d,1.2s) cubic-bezier(.2,1.4,.4,1) backwards,twinkle 4.2s calc(var(--d,1.2s) + .9s) ease-in-out infinite;filter:drop-shadow(0 3px 3px rgba(68,25,16,.3))}
+.s1{--l:4.5%;--t:3%;--w:5.2%;--r:-25deg;--d:1.1s}
+.s2{--l:8.5%;--t:10%;--w:7.6%;--r:20deg;--d:1.3s}
+.s3{--l:88.5%;--t:29%;--w:6%;--r:-30deg;--d:1.5s}
+.s4{--l:85.5%;--t:40%;--w:8.4%;--r:15deg;--d:1.7s}
+.s5{--l:84.5%;--t:3%;--w:5.4%;--r:35deg;--d:1.9s}
+.st{object-fit:contain}
+
+@keyframes write{from{clip-path:inset(-30% 100% -30% 0)}}
+@keyframes drop{from{opacity:0;transform:translateY(-70px) scale(.94)}}
+@keyframes rise{from{opacity:0;transform:translateY(70px)}}
+@keyframes fadein{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.2)}}
+@keyframes slam{from{opacity:0;transform:scale(2.6) rotate(10deg)}55%{opacity:1;transform:scale(.92)}}
+@keyframes twinkle{0%,100%{transform:scale(1);filter:drop-shadow(0 3px 3px rgba(68,25,16,.3)) brightness(1)}50%{transform:scale(1.14) rotate(14deg);filter:drop-shadow(0 3px 3px rgba(68,25,16,.3)) brightness(1.3)}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes develop{from{filter:grayscale(1) brightness(1.7) contrast(.55) blur(2px)}}
+
+@media(max-width:1000px){
+  .stage{container-type:normal;aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;padding:30px 16px 56px;--fs-kick:30px;--fs-lab:11px;--fs-val:22px}
+  .stage .panel{left:0;width:100%;top:22px}
+  .item{position:relative;left:auto;top:auto;width:var(--mw,100%);translate:none}
+  .blue,.clip,.tag,.spin{display:none}
+  .ph{--mw:68%;--l:0;align-self:flex-start;margin-left:3%;padding:8px 8px 22px}
+  .tape{height:18px;top:-9px}
+  .card{--mw:100%;height:auto;margin-top:-34px;padding:34px 20px 22px 30px;gap:30px}
+  .hole{left:10px;width:11px;height:11px}
+  .f{padding:5px 8px 6px}
+  .stamp{width:78px;right:14px;bottom:10px}
+  .pol{--mw:62%;align-self:flex-end;margin:-26px 3% 0 0;padding:8px 8px 34px}
+  .pol figcaption{font-size:18px;bottom:8px}
+  .clipper{width:26px;top:-40px}
+  .deco{translate:none}
+  .flower{--l:2%;--t:auto;bottom:12px;--w:58px}
+  .s1{--l:3%;--t:1.5%;--w:36px}.s2{--l:11%;--t:5%;--w:50px}.s3{--l:88%;--t:30%;--w:38px}.s4{--l:78%;--t:3%;--w:46px}.s5{--l:60%;--t:1%;--w:30px}
+}
+</style>
+
+<style>
+/* three edits */
+.edits{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--ink);position:relative}
+.edit{padding:34px 28px 30px;text-align:center;border-right:1px solid var(--ink);display:flex;flex-direction:column;align-items:center;gap:16px}
+.edit:last-child{border-right:0}
+.edit h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.01em}
+.edit .thumb{width:112px;aspect-ratio:3/4;background:#fff;padding:5px;border:1px solid var(--ink);transform:rotate(-2deg)}
+.edit:nth-child(2) .thumb{transform:rotate(2deg)}
+.edit .thumb img{width:100%;height:100%;object-fit:cover}
+.edit p{font-size:14px;max-width:300px}
+.star{height:auto;position:absolute;left:-26px;bottom:-40px;width:150px;transform:rotate(-14deg);z-index:2;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(68,25,16,.25))}
+@media(max-width:900px){.edits{grid-template-columns:1fr}.edit{border-right:0;border-bottom:1px solid var(--ink)}.edit:last-child{border-bottom:0}.star{width:104px;left:-14px;bottom:-28px}}
+</style>
+
+<style>
+/* grey statement block */
+.statement{background:var(--grey);color:#ffffff;padding:76px 28px 70px;position:relative;overflow:hidden}
+.statement h2{font-family:var(--chunk);font-weight:400;color:var(--blue);text-transform:uppercase;text-align:center;font-size:clamp(30px,5.6vw,76px);line-height:1.08;letter-spacing:.01em;max-width:1000px;margin:0 auto}
+.statement .cols{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;max-width:900px;margin:44px auto 0;align-items:start}
+.statement ul{list-style:none;margin:0;padding:0;text-align:right;font-family:var(--serif);font-size:22px;line-height:1.25}
+.statement p{font-size:14px;max-width:420px}
+.statement .btn{margin-top:18px;border-color:var(--ink)}
+@media(max-width:700px){.statement{padding:54px 18px}.statement .cols{grid-template-columns:1fr;gap:22px}.statement ul{text-align:left}}
+</style>
+
+<style>
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--ink)}
+.stat{padding:30px 28px;border-right:1px solid var(--ink);text-align:center}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(44px,6vw,76px);line-height:1;letter-spacing:-.02em}
+.stat span{display:block;font-size:12px;margin-top:8px}
+@media(max-width:700px){.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--ink)}.stat:last-child{border-bottom:0}}
+</style>
+
+<style>
+/* work */
+.section{padding:56px 28px;border-bottom:1px solid var(--ink)}
+.section>h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5vw,64px);line-height:1;letter-spacing:-.02em;text-align:center}
+.section>.sub{text-align:center;font-size:14px;margin:12px auto 36px;max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:1040px;margin:0 auto}
+.vid{display:flex;flex-direction:column;gap:12px}
+.vbox{position:relative;aspect-ratio:9/16;border:1px solid var(--ink);border-radius:14px;overflow:hidden;background:#222}
+.vbox video{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:1px solid var(--ink);background:rgba(255,255,255,.92);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.play svg{width:22px;height:22px;margin-left:3px}
+.play:hover{background:var(--pink)}
+.vbox.on .play{display:none}
+.vid figcaption{font-size:13px;line-height:1.4}
+.vid figcaption b{font-family:var(--serif);font-weight:400;font-size:22px;display:block;letter-spacing:-.01em;line-height:1.1}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr);gap:18px}}
+@media(max-width:520px){.section{padding:42px 16px}.grid{gap:12px}.play{width:52px;height:52px}}
+</style>
+
+<style>
+/* about, brands, reviews, contact, footer */
+.about{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;max-width:1040px;margin:0 auto;align-items:start;text-align:left}
+.about h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,64px);line-height:1;letter-spacing:-.02em}
+.about p+p{margin-top:14px}
+.about .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
+.about .tags li{border:1px solid var(--ink);border-radius:999px;padding:5px 12px;font-size:12px}
+@media(max-width:800px){.about{grid-template-columns:1fr;gap:20px}}
+.brands{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;max-width:900px;margin:0 auto;font-family:var(--serif);font-size:clamp(28px,3.6vw,44px);line-height:1.15}
+.brands span+span::before{content:"\2726";color:var(--red);font-size:.5em;margin-right:30px;vertical-align:middle}
+@media(max-width:600px){.brands span+span::before{margin-right:14px}.brands{gap:6px 14px}}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;max-width:1040px;margin:0 auto}
+.review{border:1px solid var(--ink);border-radius:6px;background:#fff;padding:26px 24px}
+.review blockquote{margin:0;font-family:var(--serif);font-size:24px;line-height:1.2}
+.review figcaption{margin-top:16px;font-size:13px}
+.contact{text-align:center}
+.contact .mail{display:inline-block;font-family:var(--serif);font-size:clamp(18px,2.4vw,30px);letter-spacing:-.01em;margin:6px 0 22px;word-break:break-all}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.small{font-size:12px;margin-top:20px}
+.foot{background:var(--pink);overflow:hidden;height:clamp(110px,17vw,230px);position:relative}
+.foot span{position:absolute;left:50%;bottom:-.1em;transform:translateX(-50%);font-family:var(--script);font-size:clamp(70px,15.5vw,220px);white-space:nowrap;line-height:1;color:var(--red);-webkit-text-stroke:1.5px var(--red)}
+.camp{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;max-width:1040px;margin:0 auto;align-items:start}
+.camp figure{border:1px solid var(--ink);border-radius:6px;overflow:hidden;background:#fff}
+.camp img{display:block;width:100%;height:auto}
+.camp-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.camp-grid figure{aspect-ratio:1/1}
+.camp-grid img{height:100%;object-fit:cover}
+@media(max-width:800px){.camp{grid-template-columns:1fr}.camp-grid{gap:12px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.legal{background:var(--ink);color:var(--cream);font-size:11px;text-align:center;padding:10px}
+.about .points{list-style:none;margin:20px 0 0;padding:0}
+.about .points li{position:relative;padding:0 0 0 24px;font-size:15px}
+.about .points li+li{margin-top:10px}
+.about .points li::before{content:"\2726";position:absolute;left:0;top:.1em;color:var(--red);font-size:14px}
+.aud{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;max-width:1040px;margin:0 auto;align-items:start}
+.bars{border:1px solid var(--ink);border-radius:6px;background:#fff;padding:24px}
+.bars h3,.platforms h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;letter-spacing:-.01em}
+.bar{margin-top:16px}
+.bar .t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.bar .tr{height:10px;border:1px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--cream)}
+.bar .tr i{display:block;height:100%;background:var(--red)}
+.platforms p{margin-top:12px;font-size:15px}
+.platforms .btn{margin-top:20px}
+@media(max-width:800px){.aud{grid-template-columns:1fr;gap:28px}}
+.wall{max-width:1100px;margin:0 auto}
+.wall-row{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.wall-track{display:flex;width:max-content;animation:wallScroll var(--dur,40s) linear infinite}
+.wall-row.rev .wall-track{animation-direction:reverse}
+.wall-track span{flex:0 0 auto;padding:18px 26px;min-height:78px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--serif);font-size:clamp(19px,2.1vw,26px);line-height:1.15}
+@keyframes wallScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.wall-track{animation:none}}
+.stills{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1040px;margin:0 auto}
+.still{background:#fff;padding:9px 9px 30px;border:1px solid var(--ink);box-shadow:0 8px 18px rgba(68,25,16,.12)}
+.still:nth-child(odd){transform:rotate(-1.6deg)}
+.still:nth-child(even){transform:rotate(1.6deg)}
+.still img,.me img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.me{margin:30px 0 0;max-width:270px;background:#fff;padding:10px 10px 34px;border:1px solid var(--ink);box-shadow:0 8px 18px rgba(68,25,16,.14);transform:rotate(-3deg)}
+@media(max-width:800px){.stills{grid-template-columns:repeat(2,1fr);gap:16px}}
+.wall img{max-width:160px;width:auto;height:auto;max-height:52px;mix-blend-mode:multiply}
+@media(max-width:700px){.wall-track span{padding:14px 18px;min-height:66px}.wall img{max-width:120px;max-height:40px}}
+</style>
+<style>
+/* palette + fine script headings */
+.section>h2,.about h2{font-family:var(--script);font-weight:400;letter-spacing:0;line-height:1.05;font-size:clamp(50px,7.4vw,96px)}
+.edit h2{font-family:var(--script);font-weight:400;letter-spacing:0;font-size:clamp(34px,3.4vw,46px);line-height:1.1}
+.vid figcaption b{font-family:var(--script);font-size:32px;letter-spacing:0;line-height:1.05}
+.bars h3,.platforms h3{font-family:var(--script);font-size:38px;letter-spacing:0;line-height:1.1}
+.about h2{padding-bottom:.1em}
+.statement h2{font-family:var(--script);text-transform:none;letter-spacing:0;line-height:1.1;font-size:clamp(50px,7.4vw,96px)}
+</style>
+<style>
+/* italic applies to the sans text only */
+h1,h2,h3,.edit h2,.vid figcaption b,.stat b,.statement ul,.brands,.wall,.review blockquote,.contact .mail,.card dt,.card dd,.card .kick,.pol figcaption,.clip figcaption,.tag,.note,.stamp,.footer,.foot{font-style:normal}
+</style>
+<style>
+/* second page: scroll animations (only when JS runs and motion is allowed) */
+@media (prefers-reduced-motion:no-preference){
+.rv .edit{opacity:0;translate:0 46px;transition:opacity .8s ease,translate .9s cubic-bezier(.2,.8,.2,1)}
+.rv .edit:nth-child(2){transition-delay:.16s}.rv .edit:nth-child(3){transition-delay:.32s}
+.rv .edits.in .edit{opacity:1;translate:0 0}
+.rv .edit .thumb{rotate:-14deg;scale:.78;transition:rotate 1s .25s cubic-bezier(.2,1.25,.4,1),scale 1s .25s cubic-bezier(.2,1.25,.4,1)}
+.rv .edit:nth-child(2) .thumb{rotate:14deg}
+.rv .edit:nth-child(3) .thumb{transition-delay:.55s}
+.rv .edits.in .edit .thumb{rotate:0deg;scale:1}
+.rv .edit .thumb:hover{scale:1.06;rotate:2deg}
+.rv .edits .star{opacity:0;scale:.2;rotate:-60deg;transition:opacity .6s .7s ease,scale 1s .7s cubic-bezier(.2,1.4,.4,1),rotate 1.2s .7s cubic-bezier(.2,1.2,.4,1)}
+.rv .edits.in .star{opacity:1;scale:1;rotate:0deg;animation:lilySway 6s 2.2s ease-in-out infinite}
+@keyframes lilySway{0%,100%{rotate:0deg}50%{rotate:6deg}}
+.rv .statement h2{opacity:0;translate:0 34px;letter-spacing:.14em;transition:opacity .9s ease,translate 1s cubic-bezier(.2,.8,.2,1),letter-spacing 1.4s cubic-bezier(.2,.8,.2,1)}
+.rv .statement.in h2{opacity:1;translate:0 0;letter-spacing:.01em}
+.rv .statement li{opacity:0;translate:40px 0;transition:opacity .6s ease,translate .7s cubic-bezier(.2,.8,.2,1)}
+.rv .statement.in li{opacity:1;translate:0 0}
+.rv .statement.in li:nth-child(1){transition-delay:.5s}.rv .statement.in li:nth-child(2){transition-delay:.65s}.rv .statement.in li:nth-child(3){transition-delay:.8s}.rv .statement.in li:nth-child(4){transition-delay:.95s}
+.rv .statement .cols>div{opacity:0;translate:0 24px;transition:opacity .8s 1.1s ease,translate .9s 1.1s cubic-bezier(.2,.8,.2,1)}
+.rv .statement.in .cols>div{opacity:1;translate:0 0}
+.rv .stat{opacity:0;translate:0 30px;transition:opacity .7s ease,translate .8s cubic-bezier(.2,.8,.2,1)}
+.rv .stat:nth-child(2){transition-delay:.15s}.rv .stat:nth-child(3){transition-delay:.3s}
+.rv .stats.in .stat{opacity:1;translate:0 0}
+}
+@media(max-width:700px){.rv .statement li{translate:-30px 0}}
+</style>
+<style>
+/* envelope letter to brands (default look is the opened state, so it reads without JS) */
+.env{container-type:inline-size;position:relative;width:min(560px,92%);aspect-ratio:4/3;margin:clamp(84px,20vw,134px) auto 40px;filter:drop-shadow(0 18px 20px rgba(68,25,16,.22))}
+.env-in{position:absolute;inset:0;perspective:1400px;clip-path:inset(-70% -8% -8% -8%);transition:clip-path .9s ease}
+.env-back{position:absolute;inset:0;background:#4a001f;border-radius:3px}
+.env-front{position:absolute;inset:0;z-index:3;background:linear-gradient(165deg,#86103f,#68002C 60%,#58001f);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:3px}
+.env-flap{position:absolute;left:0;top:0;width:100%;height:58%;z-index:1;transform-origin:50% 0;transform:rotateX(180deg);background:linear-gradient(#5a0026,#4a001f);clip-path:polygon(0 0,100% 0,50% 100%);opacity:0;transition:transform .9s cubic-bezier(.5,0,.2,1),z-index 0s .45s,background .5s .2s,opacity .35s .55s}
+.env-seal{position:absolute;left:50%;top:58%;z-index:6;width:13cqw;aspect-ratio:1;translate:-50% -62%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6c3d1,#E098AC 62%,#b96a84);box-shadow:0 3px 6px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;opacity:0;scale:.4;transition:opacity .4s ease,scale .5s ease}
+.env-seal img{width:68%;height:auto}
+.env-letter{position:absolute;left:7%;top:35%;width:86%;height:86%;z-index:5;transform:translateY(-50%);background:#fffdf8;border:1px solid rgba(68,25,16,.16);padding:5cqw 6cqw 4cqw;text-align:left;transition:transform 1s .55s cubic-bezier(.2,.8,.2,1),z-index 0s 1s;box-shadow:0 2px 8px rgba(68,25,16,.12);background-image:repeating-linear-gradient(180deg,transparent 0 calc(1.45em - 1px),rgba(120,150,190,.0) calc(1.45em - 1px) 1.45em)}
+.env-letter p{font-size:clamp(11px,2.6cqw,15px);line-height:1.5;margin:0 0 .55em}
+.env-letter .to{font-family:var(--script);font-style:normal;font-size:clamp(22px,5.6cqw,32px);line-height:1;margin-bottom:.4em;color:var(--red)}
+.env-letter .sig{margin-top:.9em}
+.env-letter .sig span{display:block;font-family:var(--script);font-style:normal;font-size:clamp(20px,5.2cqw,30px);line-height:1.1;color:var(--red)}
+.env.arm:not(.open) .env-in{clip-path:inset(0)}
+.env.arm:not(.open) .env-flap{transform:rotateX(0deg);z-index:4;opacity:1;background:linear-gradient(#8f1c48,#68002C);transition-delay:0s,0s,0s,0s}
+.env.arm:not(.open) .env-seal{opacity:1;scale:1}
+.env.arm:not(.open) .env-letter{transform:translateY(0);z-index:2;transition:none}
+@media (prefers-reduced-motion:reduce){.env *,.env-in{transition:none!important}}
+</style>
+</head>
+
+<body>
+<div class="strip">Open for UGC and content partnerships</div>
+<div class="frame">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#c6cbd2"/><stop offset=".62" stop-color="#7d838b"/><stop offset="1" stop-color="#eceff2"/></linearGradient>
+<radialGradient id="pearl" cx=".38" cy=".33" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f1e8d8"/><stop offset="1" stop-color="#cfc1a8"/></radialGradient>
+<symbol id="sstar" viewBox="0 0 100 100"><polygon points="50.0,6.0 61.2,37.6 94.7,38.5 68.1,58.9 77.6,91.0 50.0,72.0 22.4,91.0 31.9,58.9 5.3,38.5 38.8,37.6" fill="url(#silver)" stroke="#4b4f55" stroke-width="1.6" stroke-linejoin="round"/><polygon points="50,53 61.2,37.6 94.7,38.5" fill="#000" fill-opacity=".10"/><polygon points="50,53 68.1,58.9 77.6,91.0" fill="#000" fill-opacity=".10"/><polygon points="50,53 50.0,72.0 22.4,91.0" fill="#000" fill-opacity=".10"/><polygon points="50,53 31.9,58.9 5.3,38.5" fill="#000" fill-opacity=".10"/><polygon points="50,53 38.8,37.6 50.0,6.0" fill="#000" fill-opacity=".10"/><line x1="50" y1="53" x2="50.0" y2="6.0" stroke="#ffffff" stroke-opacity=".55" stroke-width="1"/><line x1="50" y1="53" x2="61.2" y2="37.6" stroke="#ffffff" stroke-opacity=".55" stroke-width="1"/><line x1="50" y1="53" x2="94.7" y2="38.5" stroke="#ffffff" stroke-opacity=".55" stroke-width="1"/><line x1="50" y1="53" x2="68.1" y2="58.9" stroke="#ffffff" stroke-opacity=".55" stroke-width="1"/><line x1="50" y1="53" x2="77.6" y2="91.0" stroke="#ffffff" stroke-opacity=".55" stroke-width="1"/><line x1="50" y1="53" x2="50.0" y2="72.0" stroke="#ffffff" stroke-opacity=".55" stroke-width="1"/><line x1="50" y1="53" x2="22.4" y2="91.0" stroke="#ffffff" stroke-opacity=".55" stroke-width="1"/><line x1="50" y1="53" x2="31.9" y2="58.9" stroke="#ffffff" stroke-opacity=".55" stroke-width="1"/><line x1="50" y1="53" x2="5.3" y2="38.5" stroke="#ffffff" stroke-opacity=".55" stroke-width="1"/><line x1="50" y1="53" x2="38.8" y2="37.6" stroke="#ffffff" stroke-opacity=".55" stroke-width="1"/></symbol>
+<symbol id="pflower" viewBox="0 0 100 100"><ellipse cx="50" cy="27" rx="13" ry="22" transform="rotate(0 50 50)" fill="url(#pearl)" stroke="#b9ab92" stroke-width="1"/><ellipse cx="46" cy="22" rx="3.2" ry="9" transform="rotate(0 50 50)" fill="#fff" fill-opacity=".7"/><ellipse cx="50" cy="27" rx="13" ry="22" transform="rotate(60 50 50)" fill="url(#pearl)" stroke="#b9ab92" stroke-width="1"/><ellipse cx="46" cy="22" rx="3.2" ry="9" transform="rotate(60 50 50)" fill="#fff" fill-opacity=".7"/><ellipse cx="50" cy="27" rx="13" ry="22" transform="rotate(120 50 50)" fill="url(#pearl)" stroke="#b9ab92" stroke-width="1"/><ellipse cx="46" cy="22" rx="3.2" ry="9" transform="rotate(120 50 50)" fill="#fff" fill-opacity=".7"/><ellipse cx="50" cy="27" rx="13" ry="22" transform="rotate(180 50 50)" fill="url(#pearl)" stroke="#b9ab92" stroke-width="1"/><ellipse cx="46" cy="22" rx="3.2" ry="9" transform="rotate(180 50 50)" fill="#fff" fill-opacity=".7"/><ellipse cx="50" cy="27" rx="13" ry="22" transform="rotate(240 50 50)" fill="url(#pearl)" stroke="#b9ab92" stroke-width="1"/><ellipse cx="46" cy="22" rx="3.2" ry="9" transform="rotate(240 50 50)" fill="#fff" fill-opacity=".7"/><ellipse cx="50" cy="27" rx="13" ry="22" transform="rotate(300 50 50)" fill="url(#pearl)" stroke="#b9ab92" stroke-width="1"/><ellipse cx="46" cy="22" rx="3.2" ry="9" transform="rotate(300 50 50)" fill="#fff" fill-opacity=".7"/><circle cx="50" cy="50" r="11" fill="#d9c9a8" stroke="#b9ab92" stroke-width="1"/><circle cx="57.0" cy="50.0" r="3.6" fill="url(#pearl)" stroke="#b9ab92" stroke-width=".8"/><circle cx="53.5" cy="56.1" r="3.6" fill="url(#pearl)" stroke="#b9ab92" stroke-width=".8"/><circle cx="46.5" cy="56.1" r="3.6" fill="url(#pearl)" stroke="#b9ab92" stroke-width=".8"/><circle cx="43.0" cy="50.0" r="3.6" fill="url(#pearl)" stroke="#b9ab92" stroke-width=".8"/><circle cx="46.5" cy="43.9" r="3.6" fill="url(#pearl)" stroke="#b9ab92" stroke-width=".8"/><circle cx="53.5" cy="43.9" r="3.6" fill="url(#pearl)" stroke="#b9ab92" stroke-width=".8"/></symbol>
+</defs></svg>
+<nav class="nav" aria-label="Main">
+  <ul class="l">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#campaign">Campaign</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#audience">Audience</a></li>
+  </ul>
+  <h1><a class="mark" href="#top"><span>Sakchhi Maskey</span></a></h1>
+  <div class="rr">
+    <ul>
+      <li><a href="#brands">Brands</a></li>
+      <li id="navReviews" hidden><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn" href="#contact">Work with me</a>
+  </div>
+</nav>
+
+<header class="stage" id="top">
+  <p class="sr">UGC and content creation for beauty, skincare and lifestyle brands.</p>
+  <div class="panel" aria-hidden="true"></div>
+
+  <div class="item blue layer" data-depth="10" aria-hidden="true" style="display:flex;flex-direction:column"><p>Short-form video, scripting and product storytelling for beauty, skincare and lifestyle brands.</p></div>
+
+  <figure class="item ph layer" data-depth="16">
+    <span class="tape" aria-hidden="true"></span>
+    <img src="assets/photos/studio.jpg" alt="Studio portrait of Sakchhi in a white top and jeans, smiling and looking up" style="object-position:50% 14%" width="1000" height="1500">
+  </figure>
+
+  <div class="item card layer" data-depth="8">
+    <span class="tape" aria-hidden="true"></span>
+    <i class="hole" style="top:17%"></i><i class="hole" style="top:49%"></i><i class="hole" style="top:84%"></i>
+    <p class="kick">Welcome<br>to the world of</p>
+    <dl class="fields">
+      <div class="f wide" style="--d:1.5s"><dt>name</dt><dd><span class="val" style="--d:1.5s">Sakchhi Maskey</span></dd></div>
+      <div class="f wide" style="--d:1.9s"><dt>area of expertise</dt><dd><span class="val" style="--d:1.9s">UGC, product reviews, short-form video + brand content</span></dd></div>
+      <div class="f wide" style="--d:2.3s"><dt>works with</dt><dd><span class="val" style="--d:2.3s">Beauty, skincare, fashion, fragrance + lifestyle brands</span></dd></div>
+      <div class="f" style="--d:2.7s"><dt>background</dt><dd><span class="val" style="--d:2.7s">Marketing</span></dd></div>
+      <div class="f" style="--d:2.9s"><dt>creating since</dt><dd><span class="val" style="--d:2.9s">2018</span></dd></div>
+      <div class="f wide med" style="--d:3.1s"><dt>creative medium</dt><dd><span class="val" style="--d:3.1s">Video + photo, shot on Canon G7X + iPhone</span></dd></div>
+    </dl>
+    <svg class="stamp" viewBox="0 0 120 120" aria-label="Open for UGC" role="img"><g fill="none" stroke="#68002C"><circle cx="60" cy="60" r="55" stroke-width="3.4" stroke-dasharray="70 3 48 2 90 4 120 3"/><circle cx="60" cy="60" r="46" stroke-width="1.3"/></g><g fill="#68002C" font-family="Anton, Impact, sans-serif" text-anchor="middle"><text x="60" y="50" font-size="15" letter-spacing="1.5">OPEN FOR</text><text x="60" y="80" font-size="31">UGC</text><text x="60" y="97" font-size="9" letter-spacing="2">&#9733; &#9733; &#9733;</text></g></svg>
+  </div>
+
+  <figure class="item pol layer" data-depth="20">
+    <svg class="clipper" viewBox="0 0 40 110" aria-hidden="true"><path d="M20 24 V84 a11 11 0 0 1 -22 0 V20 a17 17 0 0 1 34 0 V88" transform="translate(4 4)" fill="none" stroke="#8d939b" stroke-width="3.2" stroke-linecap="round"/><path d="M20 24 V84 a11 11 0 0 1 -22 0 V20 a17 17 0 0 1 34 0 V88" transform="translate(3.4 3.4)" fill="none" stroke="#e6e9ec" stroke-width="1.1" stroke-linecap="round"/></svg>
+    <img src="assets/photos/lash.jpg" alt="Close-up of Sakchhi looking off to the side in natural light, wearing gold hoop earrings" style="object-position:50% 35%" width="1000" height="1500">
+    <figcaption>Hi, I'm Sakchhi</figcaption>
+  </figure>
+
+  <figure class="item clip layer" data-depth="12">
+    <img src="assets/campaign/cloud9.jpg" alt="Babe Original Cloud 9 Peptide Lip Serum campaign ad" style="aspect-ratio:auto" width="1100" height="952">
+    <figcaption>Campaign</figcaption>
+  </figure>
+
+  <a class="item tag layer" data-depth="10" href="https://www.instagram.com/maskey.sakchhi" target="_blank" rel="noopener noreferrer">@maskey.sakchhi</a>
+
+  <a class="item spin layer" data-depth="6" href="#work" aria-label="See the work">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="spinPath" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs><text font-family="Instrument Sans, sans-serif" font-style="italic" font-size="11.5" font-weight="500" letter-spacing="1.6" fill="#441910"><textPath href="#spinPath" textLength="276" lengthAdjust="spacing">SEE THE WORK &#183; SEE THE WORK &#183; SEE THE WORK &#183; </textPath></text></svg>
+    <b aria-hidden="true">&#8595;</b>
+  </a>
+
+  <svg class="deco flower" viewBox="0 0 100 100" aria-hidden="true"><use href="#pflower"/></svg>
+  <img class="deco st s1" src="assets/photos/lily.png" alt="" aria-hidden="true">
+  <img class="deco st s2" src="assets/photos/lily.png" alt="" aria-hidden="true">
+  <img class="deco st s3" src="assets/photos/lily.png" alt="" aria-hidden="true">
+  <img class="deco st s4" src="assets/photos/lily.png" alt="" aria-hidden="true">
+  <img class="deco st s5" src="assets/photos/lily.png" alt="" aria-hidden="true">
+</header>
+
+<section class="edits" aria-label="What I make">
+  <article class="edit">
+    <h2>The UGC edit</h2>
+    <div class="thumb"><img src="assets/eadem_routine.jpg" alt="Holding an Eadem Cashmere Peel bottle" loading="lazy"></div>
+    <p>Product-first videos for beauty, skincare, fashion and fragrance brands. Talking to camera, routines and honest reviews, filmed on iPhone 16 Pro.</p>
+    <a class="btn" href="#contact">Work with me</a>
+  </article>
+  <article class="edit">
+    <h2>The content edit</h2>
+    <div class="thumb"><img src="assets/naturewell_3.jpg" alt="Posing in a blue dress for a scent stacking video" loading="lazy"></div>
+    <p>Organic short-form video for your feed. Trend-aware, natural-feeling content with soft glam, wellness and everyday lifestyle moments.</p>
+    <a class="btn" href="#contact">Work with me</a>
+  </article>
+  <article class="edit">
+    <h2>The campaign edit</h2>
+    <div class="thumb"><img src="assets/campaign/lash_dropper.jpg" alt="Babe Original lash serum campaign image" style="object-position:40% 50%" loading="lazy"></div>
+    <p>Organic and paid campaigns. Scripting and product storytelling for content that builds trust and supports long-term partnerships.</p>
+    <a class="btn" href="#contact">Work with me</a>
+  </article>
+  <img class="star" src="assets/photos/lily.png" alt="" aria-hidden="true">
+</section>
+
+<section class="statement" aria-label="Positioning">
+  <h2>Content that builds trust</h2>
+  <div class="cols">
+    <ul>
+      <li>UGC videos</li>
+      <li>Product reviews</li>
+      <li>Educational content</li>
+      <li>Organic and paid campaigns</li>
+    </ul>
+    <div>
+      <p>I turn a product into something people want to try. Scripted, filmed and styled to feel natural, with attention to lighting, detail and clean visuals.</p>
+      <a class="btn pink" href="#contact">Work with me</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="Audience numbers">
+  <div class="stat"><b>13.5K</b><span>Instagram followers, Dec 2026</span></div>
+  <div class="stat"><b>3.1M</b><span>TikTok views in 2026, through Dec 20</span></div>
+  <div class="stat"><b>2.8M</b><span>Views on one TikTok partner video</span></div>
+</section>
+
+<section class="section" id="work">
+  <h2>Selected work</h2>
+  <p class="sub">Recent brand videos. Tap to play.</p>
+  <div class="grid">
+    <figure class="vid">
+      <div class="vbox"><video preload="none" playsinline controls poster="assets/eadem_2.jpg" aria-label="Eadem serum video"><source src="assets/eadem_2.mp4" type="video/mp4"></video><button class="play" aria-label="Play Eadem serum video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="#441910"/></svg></button></div>
+      <figcaption><b>Eadem</b>Serum demo</figcaption>
+    </figure>
+    <figure class="vid">
+      <div class="vbox"><video preload="none" playsinline controls poster="assets/ysl.jpg" aria-label="YSL glow cushion foundation video"><source src="assets/ysl.mp4" type="video/mp4"></video><button class="play" aria-label="Play YSL glow cushion foundation video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="#441910"/></svg></button></div>
+      <figcaption><b>YSL Beauty</b>Skin Affair glow cushion foundation</figcaption>
+    </figure>
+    <figure class="vid">
+      <div class="vbox"><video preload="none" playsinline controls poster="assets/keihls_2.jpg" aria-label="Kiehl's skincare video"><source src="assets/keihls_2.mp4" type="video/mp4"></video><button class="play" aria-label="Play Kiehl's skincare video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="#441910"/></svg></button></div>
+      <figcaption><b>Kiehl's</b>Skincare routine</figcaption>
+    </figure>
+    <figure class="vid">
+      <div class="vbox"><video preload="none" playsinline controls poster="assets/naturewell_3.jpg" aria-label="Naturewell scent stack video"><source src="assets/naturewell_3.mp4" type="video/mp4"></video><button class="play" aria-label="Play Naturewell scent stack video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="#441910"/></svg></button></div>
+      <figcaption><b>Naturewell</b>Scent stack</figcaption>
+    </figure>
+    <figure class="vid">
+      <div class="vbox"><video preload="none" playsinline controls poster="assets/ilia_mascara.jpg" aria-label="ILIA mascara video"><source src="assets/ilia_mascara.mp4" type="video/mp4"></video><button class="play" aria-label="Play ILIA mascara video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="#441910"/></svg></button></div>
+      <figcaption><b>ILIA</b>Mascara demo</figcaption>
+    </figure>
+    <figure class="vid">
+      <div class="vbox"><video preload="none" playsinline controls poster="assets/revlon.jpg" aria-label="Revlon campaign video"><source src="assets/revlon.mp4" type="video/mp4"></video><button class="play" aria-label="Play Revlon campaign video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="#441910"/></svg></button></div>
+      <figcaption><b>Revlon</b>Campaign</figcaption>
+    </figure>
+    <figure class="vid">
+      <div class="vbox"><video preload="none" playsinline controls poster="assets/dyson.jpg" aria-label="Dyson Co-anda 2x video"><source src="assets/dyson.mp4" type="video/mp4"></video><button class="play" aria-label="Play Dyson Co-anda 2x video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="#441910"/></svg></button></div>
+      <figcaption><b>Dyson</b>Campaign, Co-anda 2x</figcaption>
+    </figure>
+    <figure class="vid">
+      <div class="vbox"><video preload="none" playsinline controls poster="assets/adoreme.jpg" aria-label="Adore Me holiday pajamas video"><source src="assets/adoreme.mp4" type="video/mp4"></video><button class="play" aria-label="Play Adore Me holiday pajamas video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="#441910"/></svg></button></div>
+      <figcaption><b>Adore Me</b>Holiday pajama set</figcaption>
+    </figure>
+    <figure class="vid">
+      <div class="vbox"><video preload="none" playsinline controls poster="assets/eleven.jpg" aria-label="Eleven hair mask video"><source src="assets/eleven.mp4" type="video/mp4"></video><button class="play" aria-label="Play Eleven hair mask video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="#441910"/></svg></button></div>
+      <figcaption><b>Eleven</b>Miracle Hair Mask</figcaption>
+    </figure>
+    <figure class="vid">
+      <div class="vbox"><video preload="none" playsinline controls poster="assets/kiehls_eye.jpg" aria-label="Kiehl's eye cream video"><source src="assets/kiehls_eye.mp4" type="video/mp4"></video><button class="play" aria-label="Play Kiehl's eye cream video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="#441910"/></svg></button></div>
+      <figcaption><b>Kiehl's</b>Eye cream</figcaption>
+    </figure>
+    <figure class="vid">
+      <div class="vbox"><video preload="none" playsinline controls poster="assets/naturium.jpg" aria-label="Naturium skincare video"><source src="assets/naturium.mp4" type="video/mp4"></video><button class="play" aria-label="Play Naturium skincare video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="#441910"/></svg></button></div>
+      <figcaption><b>Naturium</b>Skincare routine</figcaption>
+    </figure>
+    <figure class="vid">
+      <div class="vbox"><video preload="none" playsinline controls poster="assets/oliveyoung.jpg" aria-label="Olive Young Sephora pop-up video"><source src="assets/oliveyoung.mp4" type="video/mp4"></video><button class="play" aria-label="Play Olive Young Sephora pop-up video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="#441910"/></svg></button></div>
+      <figcaption><b>Olive Young</b>Sephora pop-up</figcaption>
+    </figure>
+    <figure class="vid">
+      <div class="vbox"><video preload="none" playsinline controls poster="assets/revlon_v2.jpg" aria-label="Revlon ColorStay lip liner video"><source src="assets/revlon_v2.mp4" type="video/mp4"></video><button class="play" aria-label="Play Revlon ColorStay lip liner video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="#441910"/></svg></button></div>
+      <figcaption><b>Revlon</b>ColorStay lip liner</figcaption>
+    </figure>
+    <figure class="vid">
+      <div class="vbox"><video preload="none" playsinline controls poster="assets/studs.jpg" aria-label="Studs piercing studio video"><source src="assets/studs.mp4" type="video/mp4"></video><button class="play" aria-label="Play Studs piercing studio video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="#441910"/></svg></button></div>
+      <figcaption><b>Studs</b>Piercing studio</figcaption>
+    </figure>
+    <figure class="vid">
+      <div class="vbox"><video preload="none" playsinline controls poster="assets/sdj.jpg" aria-label="Sol de Janeiro beauty routine video"><source src="assets/sdj.mp4" type="video/mp4"></video><button class="play" aria-label="Play Sol de Janeiro beauty routine video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="#441910"/></svg></button></div>
+      <figcaption><b>Sol de Janeiro</b>Beauty routine</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="campaign">
+  <h2>Campaign: Babe Original</h2>
+  <p class="sub">Renewing Lash Serum and Cloud 9 Peptide Lip Serum.</p>
+  <div class="camp">
+    <figure><img src="assets/campaign/cloud9.jpg" alt="Babe Original Cloud 9 Peptide Lip Serum ad with Sakchhi holding the applicator to her lips" width="1100" height="952" loading="lazy"></figure>
+    <div class="camp-grid">
+      <figure><img src="assets/campaign/lash_serum_brow.jpg" alt="Holding the Renewing Lash Serum tube at her brow" loading="lazy"></figure>
+      <figure><img src="assets/campaign/lash_bubbles.jpg" alt="Renewing Lash Serum tube on a pale blue background with serum droplets" loading="lazy"></figure>
+      <figure><img src="assets/campaign/lash_dropper.jpg" alt="Holding the lash serum tube at her chin while applying the dropper" loading="lazy"></figure>
+      <figure><img src="assets/photos/chair.jpg" alt="Behind the scenes, looking back from a Babe Original director's chair" style="object-position:50% 40%" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="about">
+    <div>
+      <h2>About Sakchhi</h2>
+      <figure class="me"><img src="assets/photos/monitor.jpg" alt="Close-up portrait of Sakchhi smiling, hand at her chin" style="object-position:50% 40%" loading="lazy" width="900" height="940"></figure>
+    </div>
+    <div>
+      <p>I'm a beauty, lifestyle and UGC creator with a passion for aesthetic, relatable, scroll-stopping content. My background is in marketing, so I understand both audience engagement and brand storytelling.</p>
+      <p>Moving abroad alone opened the door to a global audience. I make content around authentic values, quality and personal transformation, and I enjoy working with brands to tell stories that connect.</p>
+      <ul class="points">
+        <li>Short-form video, scripting, product storytelling and trend-driven content that feels natural and authentic.</li>
+        <li>A style that blends beauty, wellness, soft glam and everyday lifestyle moments, luxury yet approachable.</li>
+        <li>Filmed in high quality on iPhone 16 Pro, with attention to lighting, detail and clean visuals.</li>
+        <li>Experience with beauty, skincare, fashion, fragrance and lifestyle brands, on organic and paid campaigns.</li>
+        <li>Professional, reliable, easy to work with, and passionate about long-term brand partnerships.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="audience">
+  <h2>My audience</h2>
+  <p class="sub">Who watches, and where I post.</p>
+  <div class="aud">
+    <div class="bars">
+      <h3>Top countries</h3>
+      <div class="bar"><div class="t"><span>United States</span><b>42.7%</b></div><div class="tr"><i style="width:42.7%"></i></div></div>
+      <div class="bar"><div class="t"><span>Nepal</span><b>17.5%</b></div><div class="tr"><i style="width:17.5%"></i></div></div>
+      <div class="bar"><div class="t"><span>Australia</span><b>13.7%</b></div><div class="tr"><i style="width:13.7%"></i></div></div>
+      <div class="bar"><div class="t"><span>United Kingdom</span><b>7.9%</b></div><div class="tr"><i style="width:7.9%"></i></div></div>
+    </div>
+    <div class="platforms">
+      <h3>Platforms</h3>
+      <p>TikTok, Instagram and YouTube are mostly used for crossposting. TikTok is where I focus on shoppable links.</p>
+      <p>Audience mix and top cities change every month.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="brands">
+  <h2>Brands I've worked with</h2>
+  <p class="sub">Beauty, skincare, fashion, fragrance and lifestyle.</p>
+  <div class="wall">
+    <div class="wall-row">
+      <div class="wall-track">
+      <span><img src="assets/logos/loreal.png" alt="L'Oréal Paris" width="171" height="55" loading="lazy"></span>
+      <span><img src="assets/logos/prada.png" alt="Prada Beauty" width="168" height="58" loading="lazy"></span>
+      <span><img src="assets/logos/valentino.png" alt="Valentino" width="182" height="82" loading="lazy"></span>
+      <span><img src="assets/logos/margiela.png" alt="Maison Margiela" width="229" height="58" loading="lazy"></span>
+      <span><img src="assets/logos/dove.png" alt="Dove" width="101" height="50" loading="lazy"></span>
+      <span class="v"><img src="assets/logos/armani.png" alt="Giorgio Armani" width="249" height="39" loading="lazy"></span>
+      <span><img src="assets/logos/givenchy.png" alt="Givenchy" width="102" height="74" loading="lazy"></span>
+      <span><img src="assets/logos/revlon.png" alt="Revlon" width="170" height="39" loading="lazy"></span>
+      <span><img src="assets/logos/ilia.png" alt="ILIA" width="110" height="47" loading="lazy"></span>
+      <span class="v"><img src="assets/logos/kiehls.png" alt="Kiehl's" width="139" height="77" loading="lazy"></span>
+      <span><img src="assets/logos/biodance.png" alt="Biodance" width="140" height="36" loading="lazy"></span>
+      <span><img src="assets/logos/loreal.png" alt="L'Oréal Paris" width="171" height="55" loading="lazy"></span>
+      <span><img src="assets/logos/prada.png" alt="Prada Beauty" width="168" height="58" loading="lazy"></span>
+      <span><img src="assets/logos/valentino.png" alt="Valentino" width="182" height="82" loading="lazy"></span>
+      <span><img src="assets/logos/margiela.png" alt="Maison Margiela" width="229" height="58" loading="lazy"></span>
+      <span><img src="assets/logos/dove.png" alt="Dove" width="101" height="50" loading="lazy"></span>
+      <span class="v"><img src="assets/logos/armani.png" alt="Giorgio Armani" width="249" height="39" loading="lazy"></span>
+      <span><img src="assets/logos/givenchy.png" alt="Givenchy" width="102" height="74" loading="lazy"></span>
+      <span><img src="assets/logos/revlon.png" alt="Revlon" width="170" height="39" loading="lazy"></span>
+      <span><img src="assets/logos/ilia.png" alt="ILIA" width="110" height="47" loading="lazy"></span>
+      <span class="v"><img src="assets/logos/kiehls.png" alt="Kiehl's" width="139" height="77" loading="lazy"></span>
+      <span><img src="assets/logos/biodance.png" alt="Biodance" width="140" height="36" loading="lazy"></span>
+      </div>
+    </div>
+    <div class="wall-row rev">
+      <div class="wall-track">
+      <span><img src="assets/logos/chi.png" alt="CHI" width="95" height="46" loading="lazy"></span>
+      <span><img src="assets/logos/orabella.png" alt="Orabella" width="182" height="52" loading="lazy"></span>
+      <span><img src="assets/logos/abib.png" alt="Abib" width="90" height="38" loading="lazy"></span>
+      <span><img src="assets/logos/rabanne.png" alt="Rabanne" width="144" height="36" loading="lazy"></span>
+      <span><img src="assets/logos/skii.png" alt="SK-II" width="110" height="54" loading="lazy"></span>
+      <span><img src="assets/logos/t3.png" alt="T3" width="91" height="69" loading="lazy"></span>
+      <span><img src="assets/logos/saltstone.png" alt="Salt &amp; Stone" width="98" height="97" loading="lazy"></span>
+      <span><img src="assets/logos/centella.png" alt="Madagascar Centella" width="141" height="38" loading="lazy"></span>
+      <span><img src="assets/logos/clarins.png" alt="Clarins" width="177" height="32" loading="lazy"></span>
+      <span><img src="assets/logos/browcode.png" alt="Brow Code" width="109" height="79" loading="lazy"></span>
+      <span><img src="assets/logos/medicube.png" alt="Medicube" width="174" height="38" loading="lazy"></span>
+      <span><img src="assets/logos/chi.png" alt="CHI" width="95" height="46" loading="lazy"></span>
+      <span><img src="assets/logos/orabella.png" alt="Orabella" width="182" height="52" loading="lazy"></span>
+      <span><img src="assets/logos/abib.png" alt="Abib" width="90" height="38" loading="lazy"></span>
+      <span><img src="assets/logos/rabanne.png" alt="Rabanne" width="144" height="36" loading="lazy"></span>
+      <span><img src="assets/logos/skii.png" alt="SK-II" width="110" height="54" loading="lazy"></span>
+      <span><img src="assets/logos/t3.png" alt="T3" width="91" height="69" loading="lazy"></span>
+      <span><img src="assets/logos/saltstone.png" alt="Salt &amp; Stone" width="98" height="97" loading="lazy"></span>
+      <span><img src="assets/logos/centella.png" alt="Madagascar Centella" width="141" height="38" loading="lazy"></span>
+      <span><img src="assets/logos/clarins.png" alt="Clarins" width="177" height="32" loading="lazy"></span>
+      <span><img src="assets/logos/browcode.png" alt="Brow Code" width="109" height="79" loading="lazy"></span>
+      <span><img src="assets/logos/medicube.png" alt="Medicube" width="174" height="38" loading="lazy"></span>
+      </div>
+    </div>
+    <div class="wall-row">
+      <div class="wall-track">
+      <span><img src="assets/logos/dibs.png" alt="Dibs" width="116" height="65" loading="lazy"></span>
+      <span><img src="assets/logos/eleven.png" alt="Eleven Australia" width="131" height="44" loading="lazy"></span>
+      <span><img src="assets/logos/skinfix.png" alt="Skinfix" width="129" height="43" loading="lazy"></span>
+      <span><img src="assets/logos/anua.png" alt="Anua" width="119" height="38" loading="lazy"></span>
+      <span><img src="assets/logos/pointofview.png" alt="Point of View" width="146" height="35" loading="lazy"></span>
+      <span><img src="assets/logos/basma.png" alt="Basma" width="180" height="48" loading="lazy"></span>
+      <span><img src="assets/logos/plinic.png" alt="Plinic" width="100" height="33" loading="lazy"></span>
+      <span><img src="assets/logos/gmcollin.png" alt="G.M. Collin" width="176" height="39" loading="lazy"></span>
+      <span><img src="assets/logos/revive.png" alt="ReVive" width="133" height="49" loading="lazy"></span>
+      <span><img src="assets/logos/wellage.png" alt="Wellage" width="159" height="51" loading="lazy"></span>
+      <span><img src="assets/logos/flopilates.png" alt="Flo Pilates" width="87" height="83" loading="lazy"></span>
+      <span><img src="assets/logos/dibs.png" alt="Dibs" width="116" height="65" loading="lazy"></span>
+      <span><img src="assets/logos/eleven.png" alt="Eleven Australia" width="131" height="44" loading="lazy"></span>
+      <span><img src="assets/logos/skinfix.png" alt="Skinfix" width="129" height="43" loading="lazy"></span>
+      <span><img src="assets/logos/anua.png" alt="Anua" width="119" height="38" loading="lazy"></span>
+      <span><img src="assets/logos/pointofview.png" alt="Point of View" width="146" height="35" loading="lazy"></span>
+      <span><img src="assets/logos/basma.png" alt="Basma" width="180" height="48" loading="lazy"></span>
+      <span><img src="assets/logos/plinic.png" alt="Plinic" width="100" height="33" loading="lazy"></span>
+      <span><img src="assets/logos/gmcollin.png" alt="G.M. Collin" width="176" height="39" loading="lazy"></span>
+      <span><img src="assets/logos/revive.png" alt="ReVive" width="133" height="49" loading="lazy"></span>
+      <span><img src="assets/logos/wellage.png" alt="Wellage" width="159" height="51" loading="lazy"></span>
+      <span><img src="assets/logos/flopilates.png" alt="Flo Pilates" width="87" height="83" loading="lazy"></span>
+      </div>
+    </div>
+    <div class="wall-row rev">
+      <div class="wall-track">
+      <span><img src="assets/logos/uklash.png" alt="Uklash" width="122" height="61" loading="lazy"></span>
+      <span class="v"><img src="assets/logos/eadem.png" alt="Eadem" width="240" height="40" loading="lazy"></span>
+      <span class="v"><img src="assets/logos/ysl.png" alt="YSL Beauty" width="45" height="80" loading="lazy"></span>
+      <span class="v"><img src="assets/logos/naturewell.png" alt="NatureWell" width="242" height="45" loading="lazy"></span>
+      <span><img src="assets/logos/adoreme.png" alt="Adore Me" width="51" height="80" loading="lazy"></span>
+      <span><img src="assets/logos/soldejaneiro.png" alt="Sol de Janeiro" width="112" height="60" loading="lazy"></span>
+      <span><img src="assets/logos/oldnavy.png" alt="Old Navy" width="163" height="55" loading="lazy"></span>
+      <span><img src="assets/logos/dyson.png" alt="Dyson" width="144" height="55" loading="lazy"></span>
+      <span><img src="assets/logos/loftie.png" alt="Loftie" width="168" height="50" loading="lazy"></span>
+      <span><img src="assets/logos/bondiboost.png" alt="Bondi Boost" width="313" height="40" loading="lazy"></span>
+      <span><img src="assets/logos/babeoriginal.png" alt="Babe Original" width="370" height="35" loading="lazy"></span>
+      <span><img src="assets/logos/uklash.png" alt="Uklash" width="122" height="61" loading="lazy"></span>
+      <span class="v"><img src="assets/logos/eadem.png" alt="Eadem" width="240" height="40" loading="lazy"></span>
+      <span class="v"><img src="assets/logos/ysl.png" alt="YSL Beauty" width="45" height="80" loading="lazy"></span>
+      <span class="v"><img src="assets/logos/naturewell.png" alt="NatureWell" width="242" height="45" loading="lazy"></span>
+      <span><img src="assets/logos/adoreme.png" alt="Adore Me" width="51" height="80" loading="lazy"></span>
+      <span><img src="assets/logos/soldejaneiro.png" alt="Sol de Janeiro" width="112" height="60" loading="lazy"></span>
+      <span><img src="assets/logos/oldnavy.png" alt="Old Navy" width="163" height="55" loading="lazy"></span>
+      <span><img src="assets/logos/dyson.png" alt="Dyson" width="144" height="55" loading="lazy"></span>
+      <span><img src="assets/logos/loftie.png" alt="Loftie" width="168" height="50" loading="lazy"></span>
+      <span><img src="assets/logos/bondiboost.png" alt="Bondi Boost" width="313" height="40" loading="lazy"></span>
+      <span><img src="assets/logos/babeoriginal.png" alt="Babe Original" width="370" height="35" loading="lazy"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews" hidden>
+  <h2>What agencies say</h2>
+  <p class="sub">Feedback from agencies and brand teams.</p>
+  <div class="reviews" id="reviewList"></div>
+</section>
+
+<section class="section contact" id="contact">
+  <h2>Let's work together</h2>
+  <p class="sub">Tell me about the product, the platform and the timeline.</p>
+  <div class="env" id="envelope" role="group" aria-label="A letter to brands">
+    <div class="env-in">
+      <div class="env-back"></div>
+      <div class="env-letter">
+        <p class="to">Dear brand team,</p>
+        <p>Here's to creating moments that connect, visuals that inspire, and stories that turn everyday products into something worth talking about.</p>
+        <p class="sig">With care,<span>Sakchhi</span></p>
+      </div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="env-seal" aria-hidden="true"><img src="assets/photos/lily.png" alt=""></div>
+    </div>
+  </div>
+  <p style="margin:0 0 28px"><button class="btn" id="envReplay" type="button">Replay the letter</button></p>
+  <a class="mail" href="mailto:m.sakchhi@gmail.com">m.sakchhi@gmail.com</a>
+  <div class="row">
+    <a class="btn pink" href="mailto:m.sakchhi@gmail.com">Send an email</a>
+    <button class="btn" id="copyMail" type="button">Copy email</button>
+    <a class="btn" href="https://www.tiktok.com/@maskey.sakchhi" target="_blank" rel="noopener noreferrer">TikTok</a>
+    <a class="btn" href="https://www.instagram.com/maskey.sakchhi" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a class="btn" href="https://www.youtube.com/@sakchhimaskey" target="_blank" rel="noopener noreferrer">YouTube</a>
+  </div>
+  <p class="small" id="copyNote" aria-live="polite">Creating since 2018</p>
+</section>
+
+<div class="foot" aria-hidden="true"><span>Sakchhi Maskey</span></div>
+<div class="legal">&copy; 2026 Sakchhi Maskey</div>
+</div>
+
+<script>
+// agency reviews: add real ones here, each { quote, name, role }. The section stays hidden while this list is empty.
+const REVIEWS = [];
+
+(function () {
+  var sec = document.getElementById('reviews');
+  if (REVIEWS.length) {
+    var list = document.getElementById('reviewList');
+    REVIEWS.forEach(function (r) {
+      var f = document.createElement('figure'); f.className = 'review';
+      var q = document.createElement('blockquote'); q.textContent = r.quote;
+      var c = document.createElement('figcaption'); c.textContent = r.name + (r.role ? ', ' + r.role : '');
+      f.appendChild(q); f.appendChild(c); list.appendChild(f);
+    });
+    sec.hidden = false;
+    document.getElementById('navReviews').hidden = false;
+  }
+
+  // one video plays at a time
+  var boxes = document.querySelectorAll('.vbox');
+  function stopOthers(cur) {
+    document.querySelectorAll('.vbox video').forEach(function (v) { if (v !== cur) v.pause(); });
+  }
+  boxes.forEach(function (box) {
+    var v = box.querySelector('video'), b = box.querySelector('.play');
+    b.addEventListener('click', function () {
+      stopOthers(v);
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    });
+    v.addEventListener('play', function () { box.classList.add('on'); stopOthers(v); });
+  });
+
+  // copy email
+  var cb = document.getElementById('copyMail'), note = document.getElementById('copyNote');
+  cb.addEventListener('click', function () {
+    var done = function (t) { note.textContent = t; };
+    try {
+      navigator.clipboard.writeText('m.sakchhi@gmail.com').then(function () { done('Email copied.'); }, function () { done('Copy failed. The address is shown above.'); });
+    } catch (e) { done('Copy failed. The address is shown above.'); }
+  });
+})();
+</script>
+
+<script>
+// envelope: closed until it scrolls into view, then the flap opens and the letter rises
+(function () {
+  var env = document.getElementById('envelope');
+  if (!env || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  env.classList.add('arm');
+  var timer = 0;
+  function play() {
+    clearTimeout(timer);
+    env.classList.remove('open');
+    void env.offsetWidth;
+    timer = setTimeout(function () { env.classList.add('open'); }, 450);
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) play();
+      else { clearTimeout(timer); env.classList.remove('open'); }
+    });
+  }, { threshold: 0.4 });
+  io.observe(env);
+  env.addEventListener('click', function () { env.classList.toggle('open'); });
+  var rb = document.getElementById('envReplay');
+  if (rb) rb.addEventListener('click', play);
+})();
+</script>
+
+<script>
+// second page: reveal on scroll, count up the stats
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('rv');
+  function count(el) {
+    var m = /^([\d.]+)([A-Za-z]*)$/.exec(el.textContent.trim()); if (!m) return;
+    var end = parseFloat(m[1]), dec = (m[1].split('.')[1] || '').length, suf = m[2], t0 = null, dur = 1400;
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (end * e).toFixed(dec) + suf;
+      if (p < 1) requestAnimationFrame(step); else el.textContent = m[1] + suf;
+    }
+    el.textContent = (0).toFixed(dec) + suf;
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      if (e.target.classList.contains('stats')) e.target.querySelectorAll('.stat b').forEach(count);
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.edits,.statement,.stats').forEach(function (n) { io.observe(n); });
+})();
+</script>
+
+<script>
+// scrapbook hero: layers drift slightly with the pointer
+(function () {
+  var st = document.querySelector('.stage'); if (!st) return;
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (rm || !fine) return;
+  var layers = [].slice.call(st.querySelectorAll('[data-depth]'));
+  var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+  function tick() {
+    cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+    layers.forEach(function (el) {
+      var d = +el.getAttribute('data-depth');
+      el.style.setProperty('--tx', (cx * d).toFixed(2) + 'px');
+      el.style.setProperty('--ty', (cy * d).toFixed(2) + 'px');
+    });
+    if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) raf = requestAnimationFrame(tick); else raf = 0;
+  }
+  st.addEventListener('pointermove', function (e) {
+    var r = st.getBoundingClientRect();
+    tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    if (!raf) raf = requestAnimationFrame(tick);
+  });
+  st.addEventListener('pointerleave', function () { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(tick); });
+})();
+</script>
+</body>
+</html>
